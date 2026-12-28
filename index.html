@@ -1,0 +1,261 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mooops!</title>
+<style type="text/css">
+body{margin:0;font-family:Arial,sans-serif;background:#3d2bd0;color:#fff}
+#barra{position:fixed;top:0;left:0;right:0;background:#ff4d00;z-index:10;padding:8px 12px;overflow:hidden}
+#logo{float:left;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:38px;text-shadow:2px 2px 2px #000}
+#lupa{float:right;font-size:36px;cursor:pointer;line-height:1}
+#buscar{display:none;clear:both;width:96%;margin-top:8px;padding:10px;border:0;font-size:18px}
+#contenido{padding:82px 10px 30px}
+#intro{font-size:30px;line-height:1.25;text-shadow:1px 1px 2px #000;margin:8px 4px 24px}
+#cats{overflow:hidden;margin-bottom:18px}
+.cat{float:left;border:0;color:#fff;font-size:28px;padding:4px 12px;margin:0 8px 8px 0;background:#00a651;cursor:pointer}
+.activa{background:#ffb26b}
+#filtrar{float:right;border:0;background:#222;color:#fff;font-size:20px;padding:4px 12px;cursor:pointer}
+#filtros{display:none;clear:both;background:#222;padding:12px;margin-bottom:16px;font-size:20px}
+#filtros button{border:0;padding:8px 12px;margin:4px;font-size:18px;cursor:pointer;background:#fff}
+#filtros .activo{background:#ffd91a;font-weight:bold}
+#lista{overflow:hidden}
+.bloque{float:left;width:100%;margin-bottom:12px}
+.tarjeta{background:#ffb26b;height:230px;padding:16px;margin:0 6px;position:relative}
+.icono{float:left;width:64px;height:64px;background:#e08a3c;border:0}
+.nombre{text-align:right;font-size:34px;font-weight:bold;color:#fff;text-shadow:2px 2px 2px #b45f06;margin-left:76px}
+.desc{text-align:right;font-size:18px;margin:10px 0 54px 76px;color:#7a3d00}
+.abajo{position:absolute;left:16px;right:16px;bottom:14px;overflow:hidden}
+.ver{display:inline-block;color:#fff;font-weight:bold;padding:7px 10px}
+.azul{background:#0047ff}.verde{background:#159947}.rojo{background:#d92323}.gris{background:#888}
+.ind{display:inline-block;background:#fff;color:#7a3d00;font-weight:bold;font-size:20px;padding:5px 9px;margin-left:6px;cursor:pointer;border:2px solid #e08a3c}
+.instalar{float:right;background:#ffd91a;color:#fff;text-decoration:none;font-size:30px;padding:4px 14px}
+#velo{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#333;z-index:20;text-align:center}
+#caja{background:#fff;color:#222;width:80%;margin:28vh auto 0;padding:22px;font-size:18px}
+#salir{font-size:15px;margin-top:14px}
+@media(min-width:650px){.bloque{width:50%}}
+@media(min-width:1050px){.bloque{width:33%}}
+</style>
+</head>
+<body>
+
+<div id="barra">
+<div id="logo">mooops!</div>
+<div id="lupa" onclick="toggleBuscar()">&#128269;</div>
+<input id="buscar" type="text" value="">
+</div>
+
+<div id="contenido">
+<div id="intro">aqui se reservan juegos compatibles con androis viejos</div>
+
+<div id="cats">
+<button type="button" class="cat activa" onclick="setCat('juegos',this)">juegos</button>
+<button type="button" class="cat" onclick="setCat('apps',this)">apps</button>
+<button type="button" class="cat" onclick="setCat('herramientas',this)">herramientas</button>
+<button type="button" id="filtrar" onclick="toggleFiltros()">filtrar<br>&#9650;</button>
+</div>
+
+<div id="filtros">
+Mi Android:
+<button type="button" onclick="setAndroid('40',this)">4.0</button>
+<button type="button" onclick="setAndroid('42',this)">4.2</button>
+<button type="button" class="activo" onclick="setAndroid('44',this)">4.4</button>
+</div>
+
+<div id="lista">
+
+<!-- JUEGOS -->
+<div class="bloque juegos v44">
+<div class="tarjeta">
+<img class="icono" src="iconos/spd.png" alt="">
+<div class="nombre">sonic cd lite</div>
+<div class="desc">plataformas y velocidad</div>
+<div class="abajo">
+<span class="ver">Android 4.4.x</span>
+<a class="instalar" href="https://archive.org/download/sonic-cd-lite/Sonic%20CD%20Lite.apk">instalar</a>
+</div>
+</div>
+</div>
+
+<div class="bloque juegos v44">
+<div class="tarjeta">
+<img class="icono" src="iconos/zombt.png" alt="">
+<div class="nombre">zombie tsunami</div>
+<div class="desc">apk recopilado de apkmirror</div>
+<div class="abajo">
+<span class="ver">Android 4.4.x</span>
+<a class="instalar" href="https://archive.org/download/zombie-tsunami_202612/zombie%20tsunami.apk">instalar</a>
+</div>
+</div>
+</div>
+
+<div class="bloque juegos v44">
+<div class="tarjeta">
+<img class="icono" src="iconos/subway.png" alt="">
+<div class="nombre">subway surfers</div>
+<div class="desc">version del 5º aniversario</div>
+<div class="abajo">
+<span class="ver">Android 4.4.x</span>
+<a class="instalar" href="https://archive.org/download/subway-surfers-1.71/subway%20surfers%201.71.apk">instalar</a>
+</div>
+</div>
+</div>
+
+<div class="bloque juegos v40">
+<div class="tarjeta">
+<img class="icono" src="iconos/geod.png" alt="">
+<div class="nombre">geometry dash</div>
+<div class="desc">version 1.14</div>
+<div class="abajo">
+<span class="ver">Android 4.0.x</span>
+<a class="instalar" href="https://archive.org/download/geometry-dash-1.41/Geometry%20Dash%201.41.apk">instalar</a>
+</div>
+</div>
+</div>
+
+<!-- HERRAMIENTAS -->
+<div class="bloque herramientas v40">
+<div class="tarjeta">
+<img class="icono" src="iconos/nes.png" alt="">
+<div class="nombre">nes.emu</div>
+<div class="desc">emulador de nes · 1 MB</div>
+<div class="abajo">
+<span class="ver">Android 4.0.x</span>
+<a class="instalar" href="https://archive.org/download/geometry-dash-1.41/NES.emu.apk">instalar</a>
+</div>
+</div>
+</div>
+
+<div class="bloque herramientas v40">
+<div class="tarjeta">
+<img class="icono" src="iconos/zarch.png" alt="">
+<div class="nombre">zarchiver</div>
+<div class="desc">explorador de archivos</div>
+<div class="abajo">
+<span class="ver">Android 4.0.x</span>
+<a class="instalar" href="https://archive.org/download/Editor-de-archivos-libre/zarchiver.apk">instalar</a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div id="velo" onclick="this.style.display='none'">
+<div id="caja"></div>
+<div id="salir">toca en donde sea para salir</div>
+</div>
+
+<script type="text/javascript">
+var catActual="juegos";
+var androidActual="44";
+
+function orden(ver){
+if(ver==="40")return 0;
+if(ver==="42")return 1;
+return 2;
+}
+function tieneClase(el,clase){
+if(!el.className)return false;
+return (" "+el.className+" ").indexOf(" "+clase+" ")>-1;
+}
+function versionDe(el){
+if(tieneClase(el,"v40"))return "40";
+if(tieneClase(el,"v42"))return "42";
+return "44";
+}
+function rango(ver){
+var d=orden(ver)-orden(androidActual);
+if(d===0)return 0;
+if(d<0)return 1;
+if(d===1)return 2;
+return 3;
+}
+function buscarClase(el,clase){
+var hijos=el.childNodes;
+for(var i=0;i<hijos.length;i++){
+if(hijos[i].nodeType===1){
+if(tieneClase(hijos[i],clase))return hijos[i];
+var encontrado=buscarClase(hijos[i],clase);
+if(encontrado)return encontrado;
+}
+}
+return null;
+}
+function pintar(){
+var colores=["azul","verde","rojo","gris"];
+var q=document.getElementById("buscar").value.toLowerCase();
+var lista=document.getElementById("lista");
+var divs=lista.getElementsByTagName("div");
+var arr=[];
+var i;
+for(i=0;i<divs.length;i++){
+if(tieneClase(divs[i],"bloque"))arr.push(divs[i]);
+}
+arr.sort(function(a,b){
+var r=rango(versionDe(a))-rango(versionDe(b));
+if(r!==0)return r;
+return orden(versionDe(b))-orden(versionDe(a));
+});
+for(i=0;i<arr.length;i++){
+var b=arr[i];
+lista.appendChild(b);
+var nombre=buscarClase(b,"nombre").innerHTML.toLowerCase();
+if(tieneClase(b,catActual) && nombre.indexOf(q)>-1){
+b.style.display="block";
+}else{
+b.style.display="none";
+}
+buscarClase(b,"ver").className="ver "+colores[rango(versionDe(b))];
+}
+}
+function setCat(c,btn){
+catActual=c;
+var botones=document.getElementById("cats").getElementsByTagName("button");
+for(var i=0;i<botones.length;i++){
+if(tieneClase(botones[i],"cat"))botones[i].className="cat";
+}
+btn.className="cat activa";
+pintar();
+}
+function setAndroid(v,btn){
+androidActual=v;
+var botones=document.getElementById("filtros").getElementsByTagName("button");
+for(var i=0;i<botones.length;i++)botones[i].className="";
+btn.className="activo";
+pintar();
+}
+function toggleFiltros(){
+var f=document.getElementById("filtros");
+if(f.style.display==="block"){
+f.style.display="none";
+}else{
+f.style.display="block";
+}
+}
+function toggleBuscar(){
+var b=document.getElementById("buscar");
+if(b.style.display==="block"){
+b.style.display="none";
+}else{
+b.style.display="block";
+b.focus();
+}
+}
+function abrir(tipo){
+if(tipo==="p!"){
+document.getElementById("caja").innerHTML="Este juego puede tener un parche, puede ser un bypass de verificacion, arreglo de incompatibilidad o retoques minimos";
+}else{
+document.getElementById("caja").innerHTML="Version completamente original de vagoestoy<br><br>Puede ser un mod o el juego con algun cambio muy interesante";
+}
+document.getElementById("velo").style.display="block";
+}
+var buscador=document.getElementById("buscar");
+buscador.onkeyup=function(){pintar();};
+buscador.onblur=function(){
+if(this.value==="")this.style.display="none";
+};
+pintar();
+</script>
+</body>
+</html>
